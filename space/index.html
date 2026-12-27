@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Egypt Apartment Price — estimator</title>
 <meta name="description" content="Estimate Egyptian apartment asking prices from 5,515 real listings, running entirely in your browser." />
 <style>
+  @font-face{font-family:"RB";src:url("./fonts/RB-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"RB";src:url("./fonts/RB-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"RB";src:url("./fonts/RB-Light.woff2") format("woff2");font-weight:300;font-display:swap}
   :root{--bg:#06090f;--bg2:#0a0f18;--card:#0e1521;--line:#1d2839;--ink:#e9eef7;--muted:#8fa0b8;
         --teal:#17C5C5;--blue:#1B7FC4;--danger:#ff6b5e;--radius:16px}
   *{box-sizing:border-box}
@@ -20,8 +23,12 @@
   .mark svg{width:19px;height:19px}
   .brand b{font-size:15px;letter-spacing:.2px}
   .brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .head-right{display:flex;align-items:center;gap:10px}
   .ghost{font-size:12.5px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:8px 13px;border-radius:999px;transition:.18s}
   .ghost:hover{color:var(--ink);border-color:#2a3a52}
+  .lang{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#0b1220}
+  .lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;transition:.15s}
+  .lang button[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal),var(--blue));color:#04121a;font-weight:650}
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;margin-bottom:30px}
   @media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px}}
   h1{font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:-1.4px;margin:0 0 14px}
@@ -41,6 +48,7 @@
   input,select{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#0b1220;color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
   input:focus,select:focus{border-color:#2b7fb8;box-shadow:0 0 0 3px rgba(27,127,196,.18)}
   select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  html[dir="rtl"] select{background-position:17px 18px,12px 18px}
   .cta{margin-top:16px;width:100%;padding:13px;border:0;border-radius:11px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:650;color:#04121a;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 10px 26px rgba(23,197,197,.22);transition:transform .12s,filter .15s}
   .cta:hover{filter:brightness(1.07)} .cta:active{transform:translateY(1px)} .cta[disabled]{opacity:.6;cursor:progress}
   .hint{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.5}
@@ -49,11 +57,11 @@
   .empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
   .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   .big{font-size:clamp(38px,5vw,54px);font-weight:700;letter-spacing:-2px;line-height:1.05;margin:6px 0 4px}
-  .big small{font-size:20px;letter-spacing:-.5px;color:var(--muted);font-weight:600;margin-left:6px}
+  .big small{font-size:20px;letter-spacing:-.5px;color:var(--muted);font-weight:600;margin-inline-start:6px}
   .band{font-size:13px;color:var(--muted)} .band b{color:var(--ink);font-weight:600}
   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 4px}
   .kpi{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-  .kpi b{display:block;font-size:15px;letter-spacing:-.2px}
+  .kpi b{display:block;font-size:15px;letter-spacing:-.2px;white-space:nowrap}
   .kpi span{font-size:10.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
   .delta-up{color:var(--teal)} .delta-down{color:var(--danger)}
   .factors{margin-top:20px}
@@ -62,13 +70,23 @@
   .track{height:7px;border-radius:6px;background:#0a111c;overflow:hidden}
   .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--teal))}
   .fill.neg{background:linear-gradient(90deg,#8a3b36,#ff6b5e)}
-  .fval{text-align:right;font-variant-numeric:tabular-nums}
+  .fval{text-align:end;font-variant-numeric:tabular-nums}
   .err{margin-top:12px;color:#ffb4ad;font-size:12.5px}
-  .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#04121a;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);border-top-color:#04121a;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-inline-end:7px}
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{max-width:1180px;margin:30px auto 0;padding:0 22px;color:var(--muted);font-size:11.5px;line-height:1.7}
   footer a{color:#7fb6d8;text-decoration:none} footer a:hover{text-decoration:underline}
   .sep{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:24px 0}
+  html[lang="ar"] body{font-family:"RB",system-ui,sans-serif}
+  html[lang="ar"] h1{letter-spacing:0;line-height:1.4}
+  html[lang="ar"] .big,html[lang="ar"] .stat b,html[lang="ar"] .brand b,html[lang="ar"] .brand span{letter-spacing:0}
+  html[lang="ar"] .eyebrow,html[lang="ar"] .card h2{letter-spacing:0}
+  html[lang="ar"] .lede{line-height:1.9;font-size:15.5px}
+  html[lang="ar"] .hint,html[lang="ar"] footer{line-height:1.9}
+  html[lang="ar"] .kpi span{line-height:1.6}
+  html[lang="ar"] .kpi b{font-size:14px}
+  .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  html[dir="rtl"] .big small{margin-inline-start:8px}
 </style>
 </head>
 <body>
@@ -80,50 +98,52 @@
           <path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>
         </svg>
       </div>
-      <div><b>Egypt Apartment Price</b><span>estimator &middot; v1.0</span></div>
+      <div><b data-i18n="brand">Egypt Apartment Price</b><span data-i18n="tagline">estimator &middot; v1.0</span></div>
     </div>
-    <a class="ghost" href="https://github.com/mostafaabdoelgohary2003AI/egypt-apartment-price-predictor" target="_blank" rel="noopener">source &amp; model card</a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-en" type="button" aria-pressed="true">EN</button>
+        <button id="lang-ar" type="button" aria-pressed="false">عربي</button>
+      </div>
+      <a class="ghost" href="https://github.com/mostafaabdoelgohary2003AI/egypt-apartment-price-predictor" target="_blank" rel="noopener" data-i18n="source">source &amp; model card</a>
+    </div>
   </header>
 
   <section class="hero">
     <div>
-      <h1>What is this apartment <em>actually</em> worth?</h1>
-      <p class="lede">A gradient-boosted model trained on real sale listings across Cairo, Giza, the North Coast
-      and Alexandria. It runs here in your browser on the exported ONNX model &mdash; no server, no round trip.</p>
+      <h1><span data-i18n="h1a">What is this apartment</span> <em data-i18n="h1b">actually</em> <span data-i18n="h1c">worth?</span></h1>
+      <p class="lede" data-i18n="lede">A gradient-boosted model trained on real sale listings across Cairo, Giza, the North Coast and Alexandria. It runs here in your browser on the exported ONNX model &mdash; no server, no round trip.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="s-listings">&mdash;</b><span>real listings in the model</span></div>
-      <div class="stat"><b id="s-mae">&mdash;</b><span>EGP average error</span></div>
-      <div class="stat"><b id="s-medape">&mdash;</b><span>median error</span></div>
+      <div class="stat"><b id="s-listings">&mdash;</b><span data-i18n="stat1">real listings in the model</span></div>
+      <div class="stat"><b id="s-mae">&mdash;</b><span data-i18n="stat2">EGP average error</span></div>
+      <div class="stat"><b id="s-medape">&mdash;</b><span data-i18n="stat3">median error</span></div>
     </div>
   </section>
 
   <section class="panel">
     <div class="card">
-      <h2>The apartment</h2>
+      <h2 data-i18n="cardTitle">The apartment</h2>
       <div class="grid2">
-        <div class="field"><label for="city">City</label><select id="city"></select></div>
-        <div class="field"><label for="district">District</label><select id="district"></select></div>
-        <div class="field"><label for="area">Area (m&sup2;)</label><input id="area" type="number" value="145" min="30" max="600" step="5" /></div>
-        <div class="field"><label for="bedrooms">Bedrooms</label><input id="bedrooms" type="number" value="3" min="0" max="10" /></div>
-        <div class="field"><label for="bathrooms">Bathrooms</label><input id="bathrooms" type="number" value="2" min="0" max="10" /></div>
-        <div class="field"><label for="amenities">Amenities</label><input id="amenities" type="number" value="10" min="0" max="60" /></div>
-        <div class="field"><label for="finishing">Finishing</label>
-          <select id="finishing"><option>Fully Finished</option><option>Super Lux</option><option>Semi-Finished</option><option>Core &amp; Shell</option><option>Not specified</option></select></div>
-        <div class="field"><label for="completion">Completion</label>
-          <select id="completion"><option>Ready</option><option>Off-Plan</option><option>Not specified</option></select></div>
-        <div class="field"><label for="delivery">Delivery year</label><input id="delivery" type="number" value="2028" min="2026" max="2035" /></div>
-        <div class="field"><label for="payment">Payment</label>
-          <select id="payment"><option>Cash</option><option>Installments</option><option>Not specified</option></select></div>
+        <div class="field"><label for="city" data-i18n="lblCity">City</label><select id="city"></select></div>
+        <div class="field"><label for="district" data-i18n="lblDistrict">District</label><select id="district"></select></div>
+        <div class="field"><label for="area" data-i18n="lblArea">Area (m&sup2;)</label><input id="area" type="number" value="145" min="30" max="600" step="5" /></div>
+        <div class="field"><label for="bedrooms" data-i18n="lblBedrooms">Bedrooms</label><input id="bedrooms" type="number" value="3" min="0" max="10" /></div>
+        <div class="field"><label for="bathrooms" data-i18n="lblBathrooms">Bathrooms</label><input id="bathrooms" type="number" value="2" min="0" max="10" /></div>
+        <div class="field"><label for="amenities" data-i18n="lblAmenities">Amenities</label><input id="amenities" type="number" value="10" min="0" max="60" /></div>
+        <div class="field"><label for="finishing" data-i18n="lblFinishing">Finishing</label><select id="finishing"></select></div>
+        <div class="field"><label for="completion" data-i18n="lblCompletion">Completion</label><select id="completion"></select></div>
+        <div class="field"><label for="delivery" data-i18n="lblDelivery">Delivery year</label><input id="delivery" type="number" value="2028" min="2026" max="2035" /></div>
+        <div class="field"><label for="payment" data-i18n="lblPayment">Payment</label><select id="payment"></select></div>
       </div>
-      <button class="cta" id="go">Estimate price</button>
-      <div class="hint">The estimate is the advertised asking price; payment plans are financing on top of it.</div>
+      <button class="cta" id="go" data-i18n="cta">Estimate price</button>
+      <div class="hint" data-i18n="hint">The estimate is the advertised asking price; payment plans are financing on top of it.</div>
       <div class="err" id="err" role="alert"></div>
     </div>
 
     <div class="card result" id="out">
-      <div class="empty"><strong>No estimate yet</strong>
-        Pick a city and district, set the size, and press Estimate price. Everything runs locally in this page.</div>
+      <div class="empty"><strong data-i18n="emptyTitle">No estimate yet</strong>
+        <span data-i18n="emptyBody">Pick a city and district, set the size, and press Estimate price. Everything runs locally in this page.</span></div>
     </div>
   </section>
 
@@ -131,19 +151,131 @@
 </div>
 
 <footer>
-  Asking prices from listings, not closed sale prices. Snapshot 25 Dec 2026, PropertyFinder Egypt and Nawy.
-  Model: XGBoost on log price, <span id="f-features">78</span> features, 80% interval calibrated on out-of-fold residuals
-  (<span id="f-coverage">81%</span> coverage). Inference: onnxruntime-web in your browser.
-  <br />Built by Moustafa Elgouhari with Instinct &middot;
-  <a href="https://github.com/mostafaabdoelgohary2003AI/egypt-apartment-price-predictor" target="_blank" rel="noopener">code</a>
+  <span data-i18n="foot1">Asking prices from listings, not closed sale prices. Snapshot 25 Dec 2026, PropertyFinder Egypt and Nawy.</span><br />
+  <span data-i18n="foot2">Model: XGBoost on log price, 78 features, 80% interval calibrated on out-of-fold residuals (81.2% coverage). Inference: onnxruntime-web in your browser.</span>
+  <br /><span data-i18n="foot3">Built by Moustafa Elgouhari with Instinct</span> &middot;
+  <a href="https://github.com/mostafaabdoelgohary2003AI/egypt-apartment-price-predictor" target="_blank" rel="noopener" data-i18n="code">code</a>
 </footer>
-
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const money = n => n == null ? "—" : Math.round(n).toLocaleString("en-US") + " EGP";
+const money = n => n == null ? "—" : `<span class="num">${Math.round(n).toLocaleString("en-US")}</span> ${t("egp")}`;
 const ANCHOR_KEYS = ["downtown_cairo","new_cairo","6th_of_october","alexandria","north_coast","hurghada","new_capital"];
-let META = null, SESS = null;
+let META = null, SESS = null, LANG = "en", LAST = null;
+
+const I18N = {
+  en: {
+    brand: "Egypt Apartment Price", tagline: "estimator · v1.0", source: "source & model card",
+    h1a: "What is this apartment", h1b: "actually", h1c: "worth?",
+    lede: "A gradient-boosted model trained on real sale listings across Cairo, Giza, the North Coast and Alexandria. It runs here in your browser on the exported ONNX model — no server, no round trip.",
+    stat1: "real listings in the model", stat2: "EGP average error", stat3: "median error",
+    cardTitle: "The apartment", lblCity: "City", lblDistrict: "District", lblArea: "Area (m²)",
+    lblBedrooms: "Bedrooms", lblBathrooms: "Bathrooms", lblAmenities: "Amenities",
+    lblFinishing: "Finishing", lblCompletion: "Completion", lblDelivery: "Delivery year", lblPayment: "Payment",
+    cta: "Estimate price", ctaLoading: "Loading model…", ctaUnavailable: "Model unavailable",
+    hint: "The estimate is the advertised asking price; payment plans are financing on top of it.",
+    emptyTitle: "No estimate yet",
+    emptyBody: "Pick a city and district, set the size, and press Estimate price. Everything runs locally in this page.",
+    est: "Estimated asking price", interval: "80% interval", perM2: "per m²",
+    districtMedian: "district median per m²", vsMedian: "vs district median",
+    factorsTitle: "What this listing adds over the district's typical flat",
+    inBrowser: "computed in your browser · onnxruntime-web", egp: "EGP", million: "M",
+    fSize: "size", fFinishing: "finishing", fDelivery: "delivery", fAmenities: "amenities",
+    foot1: "Asking prices from listings, not closed sale prices. Snapshot 25 Dec 2026, PropertyFinder Egypt and Nawy.",
+    foot2: "Model: XGBoost on log price, 78 features, 80% interval calibrated on out-of-fold residuals (81.2% coverage). Inference: onnxruntime-web in your browser.",
+    foot3: "Built by Moustafa Elgouhari with Instinct", code: "code",
+    errLoading: "The model is still loading, one moment.",
+    errEstimate: "Could not get an estimate: ", errData: "Could not load the model data: ",
+    errModel: "Could not load the model: ",
+    optFinFully: "Fully Finished", optFinSuper: "Super Lux", optFinSemi: "Semi-Finished",
+    optFinCore: "Core & Shell", optFinNone: "Not specified",
+    optCompReady: "Ready", optCompOff: "Off-Plan", optCompNone: "Not specified",
+    optPayCash: "Cash", optPayInst: "Installments", optPayNone: "Not specified",
+    m2: "m²"
+  },
+  ar: {
+    brand: "أسعار شقق مصر", tagline: "مقدّر السعر · الإصدار 1.0", source: "الكود وبطاقة الموديل",
+    h1a: "الشقة دي تسوى", h1b: "بجد", h1c: "كام؟",
+    lede: "موديل Gradient Boosting متدرّب على إعلانات بيع حقيقية في القاهرة والجيزة والساحل الشمالي والإسكندرية. بيشتغل هنا جوه متصفحك على نسخة ONNX من الموديل، من غير سيرفر ومن غير انتظار.",
+    stat1: "إعلان حقيقي في الموديل", stat2: "متوسط خطأ السعر بالجنيه", stat3: "وسيط الخطأ",
+    cardTitle: "بيانات الشقة", lblCity: "المدينة", lblDistrict: "الحي", lblArea: "المساحة (م²)",
+    lblBedrooms: "غرف النوم", lblBathrooms: "الحمامات", lblAmenities: "المرافق",
+    lblFinishing: "التشطيب", lblCompletion: "التسليم", lblDelivery: "سنة التسليم", lblPayment: "طريقة الدفع",
+    cta: "احسب السعر", ctaLoading: "بيحمّل الموديل…", ctaUnavailable: "الموديل مش متاح",
+    hint: "الرقم اللي هيطلع هو سعر الإعلان المطلوب، والتقسيط بيمشي فوقه مش جزء من سعر الشقة.",
+    emptyTitle: "لسه مفيش تقدير",
+    emptyBody: "اختار المدينة والحي، حدّد المساحة، واضغط احسب السعر. كل الحساب بيتم جوه الصفحة دي.",
+    est: "السعر المطلوب التقديري", interval: "نطاق 80%", perM2: "للمتر المربع",
+    districtMedian: "وسيط الحي للمتر", vsMedian: "مقارنة بوسيط الحي",
+    factorsTitle: "إيه اللي الشقة دي بتضيفه عن الشقة المتوسطة في الحي",
+    inBrowser: "الحساب تم في متصفحك · onnxruntime-web", egp: "جنيه", million: "مليون",
+    fSize: "المساحة", fFinishing: "التشطيب", fDelivery: "التسليم", fAmenities: "المرافق",
+    foot1: "أسعار مطلوبة من إعلانات، مش أسعار بيع فعلية. اللقطة بتاريخ 25 ديسمبر 2026 من PropertyFinder Egypt وNawy.",
+    foot2: "الموديل: XGBoost على لوغاريتم السعر، 78 متغير، ونطاق 80% معايَر على بواقي التنبؤ خارج العيّنة (تغطية 81.2%). الحساب: onnxruntime-web في متصفحك.",
+    foot3: "من عمل مصطفى الجوهري بمساعدة Instinct", code: "الكود",
+    errLoading: "الموديل لسه بيحمّل، ثانية واحدة.",
+    errEstimate: "مش قادر أطلع تقدير: ", errData: "مش قادر أحمّل بيانات الموديل: ",
+    errModel: "مش قادر أحمّل الموديل: ",
+    optFinFully: "متشطبة بالكامل", optFinSuper: "سوبر لوكس", optFinSemi: "نصف تشطيب",
+    optFinCore: "على الطوب", optFinNone: "غير محدد",
+    optCompReady: "جاهزة للاستلام", optCompOff: "تحت الإنشاء", optCompNone: "غير محدد",
+    optPayCash: "كاش", optPayInst: "تقسيط", optPayNone: "غير محدد",
+    m2: "م²"
+  }
+};
+
+const CITY_AR = {"New Cairo":"القاهرة الجديدة","Cairo":"القاهرة","Giza":"الجيزة","6th of October":"6 أكتوبر",
+  "Sheikh Zayed":"الشيخ زايد","Madinaty":"مدينتي","Mostakbal City":"مدينة المستقبل","New Capital":"العاصمة الإدارية",
+  "North Coast":"الساحل الشمالي","Red Sea":"البحر الأحمر","Alexandria":"الإسكندرية","El Shorouk":"الشروق","Ain Sokhna":"العين السخنة"};
+
+const FINISHING = [["Fully Finished","optFinFully"],["Super Lux","optFinSuper"],["Semi-Finished","optFinSemi"],["Core & Shell","optFinCore"],["Not specified","optFinNone"]];
+const COMPLETION = [["Ready","optCompReady"],["Off-Plan","optCompOff"],["Not specified","optCompNone"]];
+const PAYMENT = [["Cash","optPayCash"],["Installments","optPayInst"],["Not specified","optPayNone"]];
+
+function t(k) { return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
+function cityLabel(c) { return LANG === "ar" ? (CITY_AR[c] || c) : c; }
+
+function fillSelect(sel, pairs, keepValue) {
+  const current = keepValue !== undefined ? keepValue : sel.value;
+  sel.innerHTML = "";
+  pairs.forEach(([value, key]) => {
+    const o = document.createElement("option");
+    o.value = value;
+    o.textContent = t(key);
+    sel.appendChild(o);
+  });
+  if (current) sel.value = current;
+}
+
+function applyLang(lang, persist) {
+  LANG = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (k === "cta") return;                       // button label follows the loading state
+    el.textContent = t(k);
+  });
+  $("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+  $("lang-ar").setAttribute("aria-pressed", String(lang === "ar"));
+  if (META) {
+    fillSelect($("finishing"), FINISHING);
+    fillSelect($("completion"), COMPLETION);
+    fillSelect($("payment"), PAYMENT);
+    const citySel = $("city"), keep = citySel.value;
+    citySel.innerHTML = "";
+    META.cities.forEach(c => {
+      const o = document.createElement("option"); o.value = c; o.textContent = cityLabel(c); citySel.appendChild(o);
+    });
+    citySel.value = keep || (META.cities.includes("New Cairo") ? "New Cairo" : META.cities[0]);
+    loadDistricts();
+  }
+  const btn = $("go");
+  if (!SESS) btn.textContent = btn.dataset.state === "error" ? t("ctaUnavailable") : t("ctaLoading");
+  else btn.textContent = t("cta");
+  if (LAST) renderResult(LAST);
+  if (persist) { try { localStorage.setItem("eap-lang", lang); } catch (e) {} }
+}
 
 function haversine(lat1, lon1, lat2, lon2) {
   const R = 6371.0, rad = Math.PI / 180;
@@ -198,58 +330,78 @@ async function runModel(vector) {
 async function explain(input, baseLog) {
   const d = META.districts[input.district] || {};
   const probes = [
-    {label: "size " + Math.round(input.area) + " m2", key: "area", val: 145},
-    {label: "finishing", key: "finishing", val: d.finishing || "Fully Finished"},
-    {label: "delivery", key: "completion", val: "Ready"},
-    {label: "amenities " + input.amenities, key: "amenities", val: Math.round(d.amenities || 8)}
+    {key: "fSize", field: "area", val: 145, label: Math.round(input.area)},
+    {key: "fFinishing", field: "finishing", val: d.finishing || "Fully Finished"},
+    {key: "fDelivery", field: "completion", val: "Ready"},
+    {key: "fAmenities", field: "amenities", val: Math.round(d.amenities || 8), label: input.amenities}
   ];
   const rows = [];
   for (const p of probes) {
-    if (p.key === "area" && Math.abs(input.area - p.val) < 1) continue;
+    if (p.field === "area" && Math.abs(input.area - p.val) < 1) continue;
     const alt = Object.assign({}, input);
-    alt[p.key] = p.val;
-    if (p.key === "completion") alt.delivery_year = 2028;
+    alt[p.field] = p.val;
+    if (p.field === "completion") alt.delivery_year = 2028;
     const altLog = await runModel(buildVector(alt));
     const delta = baseLog - altLog;
-    if (Math.abs(delta) > 0.004) rows.push({label: p.label, delta});
+    if (Math.abs(delta) > 0.004) rows.push({key: p.key, label: p.label, delta});
   }
   return rows.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 4);
+}
+
+function renderResult(r) {
+  const rows = r.rows || [];
+  const maxAbs = Math.max(...rows.map(x => Math.abs(x.delta)), 0.001);
+  const delta = r.delta;
+  $("out").innerHTML = `
+    <div class="eyebrow">${t("est")}</div>
+    <div class="big"><span class="num">${(r.price/1e6).toFixed(2)}</span><small>${t("million")} ${t("egp")}</small></div>
+    <div class="band">${t("interval")} <b class="num">${(r.lo/1e6).toFixed(2)} – ${(r.hi/1e6).toFixed(2)}</b> ${t("million")} ${t("egp")}</div>
+    <div class="kpis">
+      <div class="kpi"><b><span class="num">${Math.round(r.ppm).toLocaleString("en-US")}</span></b><span>${t("perM2")}</span></div>
+      <div class="kpi"><b><span class="num">${r.medianPpm == null ? "—" : Math.round(r.medianPpm).toLocaleString("en-US")}</span></b><span>${t("districtMedian")}</span></div>
+      <div class="kpi"><b class="${delta == null ? "" : (delta > 0 ? "delta-up" : "delta-down")}">${delta == null ? "—" : `<span class="num">${delta > 0 ? "+" : ""}${delta.toFixed(1)}%</span>`}</b><span>${t("vsMedian")}</span></div>
+    </div>
+    ${rows.length ? `<div class="factors">
+      <div class="eyebrow" style="margin-bottom:9px">${t("factorsTitle")}</div>
+      ${rows.map(x => `<div class="frow">
+          <div class="fname">${t(x.key)}${x.label != null ? " " + x.label : ""}${x.key === "fSize" ? " " + t("m2") : ""}</div>
+          <div class="track"><div class="fill ${x.delta < 0 ? "neg" : ""}" style="width:${Math.max(5, Math.abs(x.delta)/maxAbs*100)}%"></div></div>
+          <div class="fval"><span class="num">${x.delta > 0 ? "+" : ""}${x.delta.toFixed(3)}</span></div>
+        </div>`).join("")}
+    </div>` : ""}
+    <div class="band" style="margin-top:14px">${t("inBrowser")}</div>`;
 }
 
 async function boot() {
   window.__state = {metaReady: false, sessionReady: false};
   const btn = $("go");
   btn.disabled = true;
-  btn.textContent = "Loading model\u2026";
+  btn.dataset.state = "loading";
+  btn.textContent = t("ctaLoading");
   try {
-    // 1) data + dropdowns first, so the page is usable while the model downloads
+    try { LANG = localStorage.getItem("eap-lang") || "en"; } catch (e) { LANG = "en"; }
     META = await (await fetch("./features.json")).json();
     $("s-listings").textContent = META.metrics.rows.toLocaleString("en-US");
     $("s-mae").textContent = (META.metrics.mae / 1e6).toFixed(2) + "M";
     $("s-medape").textContent = META.metrics.medape.toFixed(1) + "%";
-    $("f-features").textContent = META.metrics.features;
-    $("f-coverage").textContent = (META.metrics.coverage * 100).toFixed(1) + "%";
-    const sel = $("city");
-    META.cities.forEach(c => { const o = document.createElement("option"); o.value = o.textContent = c; sel.appendChild(o); });
-    sel.value = META.cities.includes("New Cairo") ? "New Cairo" : META.cities[0];
-    sel.onchange = loadDistricts;
-    loadDistricts();
+    applyLang(LANG, false);
     window.__state.metaReady = true;
   } catch (e) {
-    $("err").textContent = "Could not load the model data: " + e.message;
+    $("err").textContent = t("errData") + e.message;
     return;
   }
   try {
-    // 2) then the runtime + weights
     ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
     SESS = await ort.InferenceSession.create("./model.onnx", {executionProviders: ["wasm"]});
     window.__state.sessionReady = true;
     btn.disabled = false;
-    btn.textContent = "Estimate price";
+    btn.dataset.state = "ready";
+    btn.textContent = t("cta");
     if (new URLSearchParams(location.search).has("demo")) $("go").click();
   } catch (e) {
-    $("err").textContent = "Could not load the model: " + e.message;
-    btn.textContent = "Model unavailable";
+    $("err").textContent = t("errModel") + e.message;
+    btn.dataset.state = "error";
+    btn.textContent = t("ctaUnavailable");
   }
 }
 
@@ -260,16 +412,19 @@ function loadDistricts() {
   Object.keys(META.districts)
     .filter(d => META.districts[d].city === city)
     .sort((a, b) => META.districts[b].n - META.districts[a].n)
-    .forEach(d => { const o = document.createElement("option"); o.value = o.textContent = d; sel.appendChild(o); });
+    .forEach(d => { const o = document.createElement("option"); o.value = d; o.textContent = d; sel.appendChild(o); });
   if (!sel.options.length) {
-    const o = document.createElement("option"); o.value = o.textContent = city; sel.appendChild(o);
+    const o = document.createElement("option"); o.value = city; o.textContent = city; sel.appendChild(o);
   }
 }
 
+$("lang-en").onclick = () => applyLang("en", true);
+$("lang-ar").onclick = () => applyLang("ar", true);
+
 $("go").onclick = async () => {
-  if (!SESS) { $("err").textContent = "The model is still loading, one moment."; return; }
+  if (!SESS) { $("err").textContent = t("errLoading"); return; }
   $("err").textContent = "";
-  const btn = $("go"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Estimating';
+  const btn = $("go"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>' + t("ctaLoading");
   const input = {
     city: $("city").value, district: $("district").value,
     area: +$("area").value, bedrooms: +$("bedrooms").value, bathrooms: +$("bathrooms").value,
@@ -279,34 +434,17 @@ $("go").onclick = async () => {
   try {
     const logPred = await runModel(buildVector(input));
     const price = Math.expm1(logPred);
-    const lo = Math.expm1(logPred + META.interval.q_low);
-    const hi = Math.expm1(logPred + META.interval.q_high);
     const d = META.districts[input.district] || {};
     const ppm = price / input.area;
-    const delta = d.medianPpm ? (ppm / d.medianPpm - 1) * 100 : null;
-    const rows = await explain(input, logPred);
-    const maxAbs = Math.max(...rows.map(r => Math.abs(r.delta)), 0.001);
-    $("out").innerHTML = `
-      <div class="eyebrow">Estimated asking price</div>
-      <div class="big">${(price/1e6).toFixed(2)}<small>M EGP</small></div>
-      <div class="band">80% interval <b>${(lo/1e6).toFixed(2)}M – ${(hi/1e6).toFixed(2)}M</b> EGP</div>
-      <div class="kpis">
-        <div class="kpi"><b>${money(ppm)}</b><span>per m2</span></div>
-        <div class="kpi"><b>${money(d.medianPpm)}</b><span>district median per m2</span></div>
-        <div class="kpi"><b class="${delta == null ? "" : (delta > 0 ? "delta-up" : "delta-down")}">${delta == null ? "—" : (delta > 0 ? "+" : "") + delta.toFixed(1) + "%"}</b><span>vs district median</span></div>
-      </div>
-      ${rows.length ? `<div class="factors">
-        <div class="eyebrow" style="margin-bottom:9px">What this listing adds over the district's typical flat</div>
-        ${rows.map(r => `<div class="frow">
-            <div class="fname">${r.label}</div>
-            <div class="track"><div class="fill ${r.delta < 0 ? "neg" : ""}" style="width:${Math.max(5, Math.abs(r.delta)/maxAbs*100)}%"></div></div>
-            <div class="fval">${r.delta > 0 ? "+" : ""}${r.delta.toFixed(3)}</div>
-          </div>`).join("")}
-      </div>` : ""}
-      <div class="band" style="margin-top:14px">computed in your browser · onnxruntime-web</div>`;
+    LAST = {
+      price, lo: Math.expm1(logPred + META.interval.q_low), hi: Math.expm1(logPred + META.interval.q_high),
+      ppm, medianPpm: d.medianPpm, delta: d.medianPpm ? (ppm / d.medianPpm - 1) * 100 : null,
+      rows: await explain(input, logPred)
+    };
+    renderResult(LAST);
   } catch (e) {
-    $("err").textContent = "Could not get an estimate: " + e.message;
-  } finally { btn.disabled = false; btn.textContent = "Estimate price"; }
+    $("err").textContent = t("errEstimate") + e.message;
+  } finally { btn.disabled = false; btn.textContent = t("cta"); }
 };
 
 boot();
