@@ -1,0 +1,32 @@
+{
+  "raw_rows": 11214,
+  "apartments_only": {
+    "removed": 4943,
+    "remaining": 6271
+  },
+  "missing_price_or_area": {
+    "remaining": 6270
+  },
+  "area_bounds": {
+    "removed": 6,
+    "remaining": 6264
+  },
+  "price_bounds": {
+    "removed": 2,
+    "remaining": 6262
+  },
+  "price_per_sqm_bounds": {
+    "removed": 17,
+    "remaining": 6245
+  },
+  "rooms_bounds": {
+    "removed": 1,
+    "remaining": 6244
+  },
+  "duplicates_removed": {
+    "removed": 729,
+    "remaining": 5515
+  },
+  "final_rows": 5515,
+  "final_columns": 32
+}

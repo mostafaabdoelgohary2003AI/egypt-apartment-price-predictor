@@ -1,0 +1,328 @@
+{
+  "counts": {
+    "allListings": 15421,
+    "saleListings": 11214,
+    "rentListings": 4207,
+    "compoundsCatalog": 1599,
+    "compoundBenchmarks": 802,
+    "compoundBenchmarksWithYield": 73,
+    "cityMarketSummaryRows": 104,
+    "uniqueCities": 13,
+    "uniqueCompoundsInListings": 1391,
+    "uniqueDevelopersInListings": 261
+  },
+  "integrityChecks": {
+    "compoundProjectContamination": 0,
+    "duplicateUrls": 0,
+    "duplicateListingIds": 0,
+    "splitCompoundsAcrossCities": [],
+    "outlierRatePercent": 1.91,
+    "crossPortalMatchCount": 141
+  },
+  "distribution": {
+    "byPortal": {
+      "PropertyFinder Egypt": 11714,
+      "Nawy": 3707
+    },
+    "byListingType": {
+      "sale": 11214,
+      "rent": 4207
+    },
+    "byCity": {
+      "Cairo": 2257,
+      "New Cairo": 2040,
+      "6th of October": 1583,
+      "North Coast": 1508,
+      "Sheikh Zayed": 1419,
+      "New Capital": 1057,
+      "Madinaty": 1049,
+      "Mostakbal City": 909,
+      "Giza": 750,
+      "Alexandria": 741,
+      "El Shorouk": 724,
+      "Red Sea": 697,
+      "Ain Sokhna": 687
+    },
+    "byPropertyType": {
+      "Apartment": 9638,
+      "Villa": 1669,
+      "Chalet": 1366,
+      "Townhouse": 896,
+      "Twin House": 479,
+      "Commercial": 417,
+      "Duplex": 377,
+      "Penthouse": 291,
+      "Medical": 77,
+      "Hotel Apartment": 75,
+      "iVilla": 53,
+      "Studio": 42
+    }
+  },
+  "nullRatesPercent": {
+    "v1_nov2026_sale": {
+      "latitude": 39.3,
+      "longitude": 39.3,
+      "developerName": 29.8,
+      "compoundName": 27.4,
+      "finishingStatus": 46.1,
+      "deliveryDate": 61.6,
+      "installmentYears": 65.7,
+      "downPaymentPercent": 57.2,
+      "furnished": 60.7
+    },
+    "v2_dec2026_sale": {
+      "latitude": 0.2,
+      "longitude": 0.2,
+      "developerName": 37.2,
+      "compoundName": 26.8,
+      "finishingStatus": 42.0,
+      "deliveryDate": 64.1,
+      "installmentYears": 69.6,
+      "downPaymentPercent": 68.2,
+      "furnished": 59.7
+    },
+    "v2_dec2026_all": {
+      "latitude": 0.1,
+      "longitude": 0.1,
+      "developerName": 42.4,
+      "compoundName": 33.0,
+      "finishingStatus": 48.9,
+      "deliveryDate": 73.9,
+      "installmentYears": 77.9,
+      "downPaymentPercent": 76.9,
+      "furnished": 47.6,
+      "bedrooms": 4.9,
+      "bathrooms": 3.0,
+      "areaSqm": 0.0,
+      "priceEgp": 0.0
+    }
+  },
+  "topGrossRentalYieldCompounds": [
+    {
+      "city": "North Coast",
+      "compoundName": "Marassi",
+      "developerName": "Emaar Misr",
+      "saleListingCount": 66,
+      "rentListingCount": 19,
+      "medianPricePerSqmEgp": 159870,
+      "medianMonthlyRentEgp": 350000,
+      "grossRentalYieldPercent": 15.6
+    },
+    {
+      "city": "Sheikh Zayed",
+      "compoundName": "Zayed 2000",
+      "developerName": "Dorra Group",
+      "saleListingCount": 9,
+      "rentListingCount": 3,
+      "medianPricePerSqmEgp": 48947,
+      "medianMonthlyRentEgp": 40000,
+      "grossRentalYieldPercent": 13.34
+    },
+    {
+      "city": "Sheikh Zayed",
+      "compoundName": "The Address",
+      "developerName": null,
+      "saleListingCount": 5,
+      "rentListingCount": 17,
+      "medianPricePerSqmEgp": 33041,
+      "medianMonthlyRentEgp": 45000,
+      "grossRentalYieldPercent": 12.09
+    },
+    {
+      "city": "Cairo",
+      "compoundName": "One Kattameya",
+      "developerName": "Morshedy Group",
+      "saleListingCount": 30,
+      "rentListingCount": 22,
+      "medianPricePerSqmEgp": 31489,
+      "medianMonthlyRentEgp": 30000,
+      "grossRentalYieldPercent": 11.28
+    },
+    {
+      "city": "6th of October",
+      "compoundName": "Dreamland",
+      "developerName": "Bahgat Group",
+      "saleListingCount": 6,
+      "rentListingCount": 4,
+      "medianPricePerSqmEgp": 40000,
+      "medianMonthlyRentEgp": 24500,
+      "grossRentalYieldPercent": 9.72
+    },
+    {
+      "city": "Sheikh Zayed",
+      "compoundName": "Al Khamayel city",
+      "developerName": null,
+      "saleListingCount": 11,
+      "rentListingCount": 4,
+      "medianPricePerSqmEgp": 40000,
+      "medianMonthlyRentEgp": 52500,
+      "grossRentalYieldPercent": 9.54
+    },
+    {
+      "city": "New Cairo",
+      "compoundName": "DISTRICT 5",
+      "developerName": "Marakez",
+      "saleListingCount": 32,
+      "rentListingCount": 5,
+      "medianPricePerSqmEgp": 79327,
+      "medianMonthlyRentEgp": 115000,
+      "grossRentalYieldPercent": 8.32
+    },
+    {
+      "city": "6th of October",
+      "compoundName": "Sun Capital",
+      "developerName": "Arabia Holding",
+      "saleListingCount": 15,
+      "rentListingCount": 4,
+      "medianPricePerSqmEgp": 38095,
+      "medianMonthlyRentEgp": 30000,
+      "grossRentalYieldPercent": 8.22
+    },
+    {
+      "city": "6th of October",
+      "compoundName": "Al Rabwa",
+      "developerName": "Talaat Moustafa Group (TMG)",
+      "saleListingCount": 28,
+      "rentListingCount": 3,
+      "medianPricePerSqmEgp": 54860,
+      "medianMonthlyRentEgp": 90000,
+      "grossRentalYieldPercent": 7.96
+    },
+    {
+      "city": "New Cairo",
+      "compoundName": "Stone Residence",
+      "developerName": "PRE Group",
+      "saleListingCount": 9,
+      "rentListingCount": 14,
+      "medianPricePerSqmEgp": 43182,
+      "medianMonthlyRentEgp": 45000,
+      "grossRentalYieldPercent": 7.64
+    },
+    {
+      "city": "Ain Sokhna",
+      "compoundName": "Azha",
+      "developerName": "Madaar Development",
+      "saleListingCount": 80,
+      "rentListingCount": 48,
+      "medianPricePerSqmEgp": 93177,
+      "medianMonthlyRentEgp": 107500,
+      "grossRentalYieldPercent": 7.48
+    },
+    {
+      "city": "New Cairo",
+      "compoundName": "Galleria Moon Valley",
+      "developerName": "Arabia Holding",
+      "saleListingCount": 15,
+      "rentListingCount": 5,
+      "medianPricePerSqmEgp": 58883,
+      "medianMonthlyRentEgp": 52000,
+      "grossRentalYieldPercent": 7.36
+    },
+    {
+      "city": "Red Sea",
+      "compoundName": "Veranda",
+      "developerName": null,
+      "saleListingCount": 4,
+      "rentListingCount": 3,
+      "medianPricePerSqmEgp": 81590,
+      "medianMonthlyRentEgp": 44800,
+      "grossRentalYieldPercent": 7.32
+    },
+    {
+      "city": "Sheikh Zayed",
+      "compoundName": "ZED",
+      "developerName": "Ora Developers",
+      "saleListingCount": 17,
+      "rentListingCount": 14,
+      "medianPricePerSqmEgp": 71134,
+      "medianMonthlyRentEgp": 60000,
+      "grossRentalYieldPercent": 7.27
+    },
+    {
+      "city": "Sheikh Zayed",
+      "compoundName": "Patio Al Zahraa",
+      "developerName": null,
+      "saleListingCount": 9,
+      "rentListingCount": 8,
+      "medianPricePerSqmEgp": 73113,
+      "medianMonthlyRentEgp": 112500,
+      "grossRentalYieldPercent": 7.14
+    }
+  ],
+  "novToDecComparison": {
+    "overlappingCompounds": 60,
+    "medianPctChangeNovToDec": 1.7,
+    "sampleMovers": [
+      {
+        "compoundName": "Madinaty",
+        "city": "Madinaty",
+        "medianPricePerSqmEgp_nov": 63435.0,
+        "medianPricePerSqmEgp_dec": 70536,
+        "pctChange": 11.19
+      },
+      {
+        "compoundName": "SODIC East",
+        "city": "El Shorouk",
+        "medianPricePerSqmEgp_nov": 68967.0,
+        "medianPricePerSqmEgp_dec": 75000,
+        "pctChange": 8.75
+      },
+      {
+        "compoundName": "La Vista City",
+        "city": "New Capital",
+        "medianPricePerSqmEgp_nov": 75000.0,
+        "medianPricePerSqmEgp_dec": 78571,
+        "pctChange": 4.76
+      },
+      {
+        "compoundName": "Azha",
+        "city": "Ain Sokhna",
+        "medianPricePerSqmEgp_nov": 87000.0,
+        "medianPricePerSqmEgp_dec": 93177,
+        "pctChange": 7.1
+      },
+      {
+        "compoundName": "O West",
+        "city": "6th of October",
+        "medianPricePerSqmEgp_nov": 71166.0,
+        "medianPricePerSqmEgp_dec": 74177,
+        "pctChange": 4.23
+      },
+      {
+        "compoundName": "Marassi",
+        "city": "North Coast",
+        "medianPricePerSqmEgp_nov": 144859.0,
+        "medianPricePerSqmEgp_dec": 159870,
+        "pctChange": 10.36
+      },
+      {
+        "compoundName": "Hyde Park",
+        "city": "New Cairo",
+        "medianPricePerSqmEgp_nov": 82708.0,
+        "medianPricePerSqmEgp_dec": 75047,
+        "pctChange": -9.26
+      },
+      {
+        "compoundName": "Bloomfields",
+        "city": "Mostakbal City",
+        "medianPricePerSqmEgp_nov": 32820.0,
+        "medianPricePerSqmEgp_dec": 37102,
+        "pctChange": 13.05
+      },
+      {
+        "compoundName": "Palm Hills",
+        "city": "Sheikh Zayed",
+        "medianPricePerSqmEgp_nov": 80185.0,
+        "medianPricePerSqmEgp_dec": 61509,
+        "pctChange": -23.29
+      },
+      {
+        "compoundName": "New Giza",
+        "city": "6th of October",
+        "medianPricePerSqmEgp_nov": 82959.0,
+        "medianPricePerSqmEgp_dec": 100000,
+        "pctChange": 20.54
+      }
+    ]
+  }
+}

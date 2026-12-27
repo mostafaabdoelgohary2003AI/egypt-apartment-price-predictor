@@ -1,0 +1,77 @@
+{
+  "train_rows": 4412,
+  "test_rows": 1103,
+  "features": 84,
+  "chosen_model": "xgboost",
+  "chosen_by": "lowest 5-fold CV MAE on the training split",
+  "cv_model_choice": {
+    "xgboost": {
+      "MAE_EGP": 2151848.2808667887,
+      "RMSE_EGP": 4474323.985336952,
+      "R2": 0.6989800136671365,
+      "MedAPE_pct": 15.317826914869636
+    },
+    "xgboost_tuned": {
+      "MAE_EGP": 2192202.8170563523,
+      "RMSE_EGP": 4647183.252018908,
+      "R2": 0.6752717499858594,
+      "MedAPE_pct": 15.25408393764544
+    }
+  },
+  "test_metrics": {
+    "median_baseline": {
+      "MAE_EGP": 4399227.807435093,
+      "RMSE_EGP": 8616182.24485519,
+      "R2": -0.0564447098670926,
+      "MAPE_pct": 47.91682287525653,
+      "MedAPE_pct": 37.58925674422985
+    },
+    "ridge_regression": {
+      "MAE_EGP": 2764333.128325888,
+      "RMSE_EGP": 5743031.255249599,
+      "R2": 0.5306472360373179,
+      "MAPE_pct": 28.939324938839395,
+      "MedAPE_pct": 20.384817346817236
+    },
+    "random_forest": {
+      "MAE_EGP": 2231156.3172969907,
+      "RMSE_EGP": 5293911.041418246,
+      "R2": 0.6011860891258751,
+      "MAPE_pct": 22.71130497049224,
+      "MedAPE_pct": 15.699999048257157
+    },
+    "xgboost": {
+      "MAE_EGP": 2040389.3310290119,
+      "RMSE_EGP": 4209509.860715242,
+      "R2": 0.7478377433589489,
+      "MAPE_pct": 21.142949115208843,
+      "MedAPE_pct": 15.344325778918469
+    },
+    "xgboost_tuned": {
+      "MAE_EGP": 2065872.8559610154,
+      "RMSE_EGP": 4788842.466981358,
+      "R2": 0.6736541294967816,
+      "MAPE_pct": 21.05519583997202,
+      "MedAPE_pct": 15.309622152865396
+    }
+  },
+  "interval_80pct": {
+    "method": "conformal-style, residual q10/q90 from out-of-fold predictions",
+    "coverage": 0.814143245693563,
+    "median_width_EGP": 5068585.508703112,
+    "q10_log": -0.3266291585103149,
+    "q90_log": 0.33143547797793066
+  },
+  "target": "log1p(priceEgp)",
+  "split": "80/20 stratified by city, random_state=42; test untouched until final evaluation",
+  "best_params": {
+    "subsample": 1.0,
+    "reg_lambda": 10.0,
+    "reg_alpha": 0.5,
+    "n_estimators": 700,
+    "min_child_weight": 8,
+    "max_depth": 10,
+    "learning_rate": 0.02,
+    "colsample_bytree": 0.5
+  }
+}

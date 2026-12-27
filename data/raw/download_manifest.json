@@ -1,0 +1,12 @@
+{
+  "egypt_real_estate_listings_sale.csv": {
+    "bytes": 8953252,
+    "sha256": "7a5443fcd0fa9edbcfada883b180484c4ae3b1ee54d2c1efcb4be2e55b91b5fe",
+    "source_url": "https://huggingface.co/datasets/elsiddik/egypt-real-estate-prices-compounds-2026/resolve/main/data/egypt_real_estate_listings_sale.csv"
+  },
+  "quality_report.json": {
+    "bytes": 8843,
+    "sha256": "823e6fda49cbcc003c5b9a39ad0a4cee005760145b1416351cab12d92ff94d48",
+    "source_url": "https://huggingface.co/datasets/elsiddik/egypt-real-estate-prices-compounds-2026/resolve/main/data/quality_report.json"
+  }
+}
