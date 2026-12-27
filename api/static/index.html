@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Egypt Apartment Price — estimator</title>
+<meta name="description" content="Estimate Egyptian apartment asking prices from 5,515 real listings, with the factors behind every number." />
+<style>
+  :root{
+    --bg:#06090f; --bg2:#0a0f18; --card:#0e1521; --card2:#121b29; --line:#1d2839;
+    --ink:#e9eef7; --muted:#8fa0b8; --teal:#17C5C5; --blue:#1B7FC4; --danger:#ff6b5e;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:"Inter",ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 15% -10%, rgba(23,197,197,.16), transparent 60%),
+      radial-gradient(800px 480px at 90% 0%, rgba(27,127,196,.20), transparent 60%),
+      linear-gradient(180deg,#06090f 0%,#070c14 100%);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:34px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--blue));
+        display:grid;place-items:center;box-shadow:0 6px 24px rgba(23,197,197,.25)}
+  .mark svg{width:19px;height:19px}
+  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .ghost{font-size:12.5px;color:var(--muted);text-decoration:none;border:1px solid var(--line);
+         padding:8px 13px;border-radius:999px;transition:.18s}
+  .ghost:hover{color:var(--ink);border-color:#2a3a52}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;margin-bottom:34px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px}}
+  h1{font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:-1.4px;margin:0 0 14px}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--teal),var(--blue));
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--muted);font-size:15px;line-height:1.65;max-width:520px;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+        border-radius:14px;padding:14px 14px 12px}
+  .stat b{display:block;font-size:19px;letter-spacing:-.4px}
+  .stat span{font-size:11px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+  .panel{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+  @media(max-width:900px){.panel{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,rgba(18,27,41,.92),rgba(10,15,24,.92));
+        border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+        box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .card h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+           margin:0 0 14px;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+  input,select{
+    width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line);
+    background:#0b1220;color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  input:focus,select:focus{border-color:#2b7fb8;box-shadow:0 0 0 3px rgba(27,127,196,.18)}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
+          linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+          background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;
+          background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .cta{margin-top:16px;width:100%;padding:13px;border:0;border-radius:11px;cursor:pointer;
+       font-family:inherit;font-size:14px;font-weight:650;color:#04121a;letter-spacing:.01em;
+       background:linear-gradient(135deg,var(--teal),var(--blue));
+       box-shadow:0 10px 26px rgba(23,197,197,.22);transition:transform .12s,filter .15s}
+  .cta:hover{filter:brightness(1.07)}
+  .cta:active{transform:translateY(1px)}
+  .cta[disabled]{opacity:.6;cursor:progress}
+  .hint{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .result{min-height:330px;display:flex;flex-direction:column;justify-content:center}
+  .empty{color:var(--muted);font-size:14px;line-height:1.7;text-align:center;padding:26px 10px}
+  .empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .big{font-size:clamp(38px,5vw,54px);font-weight:700;letter-spacing:-2px;line-height:1.05;margin:6px 0 4px}
+  .big small{font-size:20px;letter-spacing:-.5px;color:var(--muted);font-weight:600;margin-left:6px}
+  .band{font-size:13px;color:var(--muted)}
+  .band b{color:var(--ink);font-weight:600}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 4px}
+  .kpi{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .kpi b{display:block;font-size:15px;letter-spacing:-.2px}
+  .kpi span{font-size:10.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
+  .delta-up{color:var(--teal)} .delta-down{color:var(--danger)}
+  .factors{margin-top:20px}
+  .frow{display:grid;grid-template-columns:150px 1fr 62px;gap:9px;align-items:center;margin:7px 0;
+        font-size:11.5px;color:var(--muted)}
+  .frow .fname{color:#b9c6d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track{height:7px;border-radius:6px;background:#0a111c;overflow:hidden}
+  .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+  .fill.neg{background:linear-gradient(90deg,#8a3b36,#ff6b5e)}
+  .fval{text-align:right;font-variant-numeric:tabular-nums}
+  .err{margin-top:12px;color:#ffb4ad;font-size:12.5px}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.35);
+        border-top-color:#04121a;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  footer{max-width:1180px;margin:34px auto 0;padding:0 22px;color:var(--muted);font-size:11.5px;line-height:1.7}
+  footer a{color:#7fb6d8;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .sep{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:26px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04121a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>
+        </svg>
+      </div>
+      <div>
+        <b>Egypt Apartment Price</b>
+        <span>estimator &middot; v1.0</span>
+      </div>
+    </div>
+    <a class="ghost" id="repo" href="https://github.com/mostafaabdoelgohary2003AI/egypt-apartment-price-predictor" target="_blank" rel="noopener">source &amp; model card</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>What is this apartment <em>actually</em> worth?</h1>
+      <p class="lede">A gradient-boosted model trained on real sale listings across Cairo, Giza, the North Coast
+      and Alexandria. Give it the flat, and it returns a price, an 80% interval, and the exact factors that
+      moved the number.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s-listings">5,515</b><span>real listings in the model</span></div>
+      <div class="stat"><b id="s-mae">2.04M</b><span>EGP average error</span></div>
+      <div class="stat"><b id="s-medape">15.3%</b><span>median error</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="card">
+      <h2>The apartment</h2>
+      <div class="grid2">
+        <div class="field"><label for="city">City</label><select id="city"></select></div>
+        <div class="field"><label for="district">District</label><select id="district"></select></div>
+        <div class="field"><label for="area">Area (m²)</label><input id="area" type="number" value="145" min="30" max="600" step="5" /></div>
+        <div class="field"><label for="bedrooms">Bedrooms</label><input id="bedrooms" type="number" value="3" min="0" max="10" /></div>
+        <div class="field"><label for="bathrooms">Bathrooms</label><input id="bathrooms" type="number" value="2" min="0" max="10" /></div>
+        <div class="field"><label for="amenities">Amenities</label><input id="amenities" type="number" value="10" min="0" max="60" /></div>
+        <div class="field"><label for="finishing">Finishing</label>
+          <select id="finishing">
+            <option>Fully Finished</option><option>Super Lux</option>
+            <option>Semi-Finished</option><option>Core &amp; Shell</option><option>Not specified</option>
+          </select>
+        </div>
+        <div class="field"><label for="completion">Completion</label>
+          <select id="completion"><option>Ready</option><option>Off-Plan</option><option>Not specified</option></select>
+        </div>
+        <div class="field"><label for="delivery">Delivery year</label><input id="delivery" type="number" value="2028" min="2026" max="2035" /></div>
+        <div class="field"><label for="payment">Payment</label>
+          <select id="payment"><option>Cash</option><option>Installments</option><option>Not specified</option></select>
+        </div>
+        <div class="field"><label for="down">Down payment %</label><input id="down" type="number" value="10" min="0" max="100" /></div>
+        <div class="field"><label for="years">Installment years</label><input id="years" type="number" value="7" min="0" max="20" /></div>
+      </div>
+      <button class="cta" id="go">Estimate price</button>
+      <div class="hint">Down payment and installment years only apply when payment is <b>Installments</b>.</div>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+
+    <div class="card result" id="out">
+      <div class="empty">
+        <strong>No estimate yet</strong>
+        Pick a city and district, set the size, and press Estimate price.
+        The model returns a point estimate, an 80% interval, and the top eight factors behind it.
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+</div>
+
+<footer>
+  Asking prices from listings, not closed sale prices. Snapshot 25 Dec 2026, PropertyFinder Egypt and Nawy.
+  Model: XGBoost on log price, 84 features, 80% interval calibrated on out-of-fold residuals (81.4% coverage).
+  <br />Built by Moustafa Elgouhari with Instinct &middot;
+  <a href="https://github.com/mostafaabdoelgohary2003AI/egypt-apartment-price-predictor" target="_blank" rel="noopener">code</a>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const egp = n => n == null ? "—" : Math.round(n).toLocaleString("en-US");
+const money = n => n == null ? "—" : Math.round(n).toLocaleString("en-US") + " EGP";
+
+async function getJSON(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error("API " + r.status);
+  return r.json();
+}
+
+async function boot() {
+  try {
+    const info = await getJSON("/model-info");
+    const m = info.test_metrics[info.chosen_model];
+    $("s-listings").textContent = (info.train_rows + info.test_rows).toLocaleString("en-US");
+    $("s-mae").textContent = (m.MAE_EGP / 1e6).toFixed(2) + "M";
+    $("s-medape").textContent = m.MedAPE_pct.toFixed(1) + "%";
+    const sel = $("city");
+    info.cities.forEach(c => {
+      const o = document.createElement("option"); o.value = o.textContent = c; sel.appendChild(o);
+    });
+    sel.value = info.cities.includes("New Cairo") ? "New Cairo" : info.cities[0];
+    sel.onchange = loadDistricts;
+    await loadDistricts();
+  } catch (e) {
+    $("err").textContent = "Could not load the model info: " + e.message;
+  }
+}
+
+async function loadDistricts() {
+  const d = await getJSON("/districts?city=" + encodeURIComponent($("city").value));
+  const sel = $("district");
+  sel.innerHTML = "";
+  (d.districts || []).forEach(x => {
+    const o = document.createElement("option");
+    o.value = o.textContent = x.district;
+    sel.appendChild(o);
+  });
+}
+
+function factorRows(factors) {
+  const max = Math.max(...factors.map(f => Math.abs(f.impact_log_price)), 0.001);
+  return factors.map(f => `
+    <div class="frow">
+      <div class="fname" title="${f.feature}">${f.feature}</div>
+      <div class="track"><div class="fill ${f.impact_log_price < 0 ? "neg" : ""}"
+        style="width:${Math.max(4, Math.abs(f.impact_log_price) / max * 100)}%"></div></div>
+      <div class="fval">${f.impact_log_price > 0 ? "+" : ""}${f.impact_log_price.toFixed(3)}</div>
+    </div>`).join("");
+}
+
+$("go").onclick = async () => {
+  $("err").textContent = "";
+  const btn = $("go");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Estimating';
+  const payload = {
+    city: $("city").value,
+    district: $("district").value || null,
+    area_sqm: +$("area").value,
+    bedrooms: +$("bedrooms").value,
+    bathrooms: +$("bathrooms").value,
+    finishing: $("finishing").value,
+    completion: $("completion").value,
+    delivery_year: +$("delivery").value,
+    payment: $("payment").value,
+    down_payment_pct: +$("down").value,
+    installment_years: +$("years").value,
+    amenities: +$("amenities").value
+  };
+  try {
+    const p = await getJSON("/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const delta = p.vs_district_median_pct;
+    const deltaClass = delta == null ? "" : (delta > 0 ? "delta-up" : "delta-down");
+    $("out").innerHTML = `
+      <div class="eyebrow">Estimated asking price</div>
+      <div class="big">${p.price_millions.toFixed(2)}<small>M EGP</small></div>
+      <div class="band">80% interval <b>${(p.interval_low_egp / 1e6).toFixed(2)}M – ${(p.interval_high_egp / 1e6).toFixed(2)}M</b> EGP</div>
+      <div class="kpis">
+        <div class="kpi"><b>${money(p.price_per_sqm_egp)}</b><span>per m²</span></div>
+        <div class="kpi"><b>${money(p.district_median_ppm_egp)}</b><span>district median per m²</span></div>
+        <div class="kpi"><b class="${deltaClass}">${delta == null ? "—" : (delta > 0 ? "+" : "") + delta + "%"}</b><span>vs district median</span></div>
+      </div>
+      <div class="factors">
+        <div class="eyebrow" style="margin-bottom:9px">What moved this number</div>
+        ${factorRows(p.top_factors)}
+      </div>`;
+  } catch (e) {
+    $("err").textContent = "Could not get a prediction: " + e.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Estimate price";
+  }
+};
+
+boot();
+</script>
+</body>
+</html>
