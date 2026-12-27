@@ -157,11 +157,9 @@
         <div class="field"><label for="payment">Payment</label>
           <select id="payment"><option>Cash</option><option>Installments</option><option>Not specified</option></select>
         </div>
-        <div class="field"><label for="down">Down payment %</label><input id="down" type="number" value="10" min="0" max="100" /></div>
-        <div class="field"><label for="years">Installment years</label><input id="years" type="number" value="7" min="0" max="20" /></div>
       </div>
       <button class="cta" id="go">Estimate price</button>
-      <div class="hint">Down payment and installment years only apply when payment is <b>Installments</b>.</div>
+      <div class="hint">The estimate is the advertised asking price. Payment plans are financing on top of it, not part of the flat, so they are not inputs.</div>
       <div class="err" id="err" role="alert"></div>
     </div>
 
@@ -179,7 +177,7 @@
 
 <footer>
   Asking prices from listings, not closed sale prices. Snapshot 25 Dec 2026, PropertyFinder Egypt and Nawy.
-  Model: XGBoost on log price, 84 features, 80% interval calibrated on out-of-fold residuals (81.4% coverage).
+  Model: XGBoost on log price, 81 features, 80% interval calibrated on out-of-fold residuals (81.0% coverage).
   <br />Built by Moustafa Elgouhari with Instinct &middot;
   <a href="https://github.com/mostafaabdoelgohary2003AI/egypt-apartment-price-predictor" target="_blank" rel="noopener">code</a>
 </footer>
@@ -209,6 +207,8 @@ async function boot() {
     sel.value = info.cities.includes("New Cairo") ? "New Cairo" : info.cities[0];
     sel.onchange = loadDistricts;
     await loadDistricts();
+    // ?demo=1 runs one estimate on load, handy for sharing a filled-in view
+    if (new URLSearchParams(location.search).has("demo")) $("go").click();
   } catch (e) {
     $("err").textContent = "Could not load the model info: " + e.message;
   }
@@ -251,8 +251,6 @@ $("go").onclick = async () => {
     completion: $("completion").value,
     delivery_year: +$("delivery").value,
     payment: $("payment").value,
-    down_payment_pct: +$("down").value,
-    installment_years: +$("years").value,
     amenities: +$("amenities").value
   };
   try {

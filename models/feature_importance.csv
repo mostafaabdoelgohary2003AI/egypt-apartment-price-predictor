@@ -1,85 +1,82 @@
 feature,gain
-compoundPpm,0.07767581
-areaSqm,0.039749425
-bathrooms,0.033660676
-logArea,0.032769296
-districtBucket__Mostakbal City - Future City,0.032364078
-isVerified,0.028565293
-districtBucket__Almazah,0.025789602
-sellerType__Agent/Broker,0.025384812
-districtBucket__Nasr City Compounds,0.025310528
-districtBucket__Al Alamein,0.02340339
-sellerType__Developer,0.023057807
-city__Madinaty,0.02217985
-hasDeveloper,0.021653082
-districtBucket__Zahraa El Maadi,0.019372294
-districtBucket__New Zayed City,0.018839061
-districtBucket__El Gouna,0.018610384
-isOffPlan,0.017256944
-finishingScore,0.016864229
-city__Mostakbal City,0.01671605
-districtBucket__The 5th Settlement,0.016348142
-installmentYears,0.01626338
-districtBucket__Degla,0.015956124
-downPaymentPercent,0.015869807
-districtPpm,0.01566636
-cityFreq,0.015223456
-hasCompound,0.015220655
-city__New Capital,0.013261966
-districtBucket__Madinaty,0.012687015
-districtBucket__Smouha,0.012597157
-bedrooms,0.0114807235
-distDowntownKm,0.011234395
-districtBucket__Sawary,0.010914601
-areaPerBedroom,0.010512299
-districtBucket__Ard El Golf,0.009853462
-city__New Cairo,0.009704096
-districtBucket__6 October Compounds,0.009679888
-districtBucket__New Capital City,0.009520627
-districtBucket__Northern Expansion,0.009343297
-distNearestAnchorKm,0.008986105
-isCoastal,0.008798271
-isFurnished,0.008538954
-daysListed,0.008405908
-longitude,0.008390926
-city__El Shorouk,0.008324241
-isInstallments,0.007853323
-bathroomsPerBedroom,0.007574046
-districtBucket__Alexandria,0.0073053865
-districtBucket__Mostakbal City,0.007034473
-districtBucket__New Cairo,0.0066284356
-city__Red Sea,0.0066115595
-districtBucket__Heliopolis,0.006482953
-districtBucket__Other,0.0064681666
-districtBucket__Sheikh Zayed Compounds,0.0064675235
-sellerType__Resale (via Nawy),0.006415087
-districtBucket__The 1st Settlement,0.0063474677
-monthsToDelivery,0.0061108926
-latitude,0.0059081893
-city__6th of October,0.0058642672
-city__Giza,0.005809542
-districtBucket__New Capital Compounds,0.0057303095
-city__Sheikh Zayed,0.005729743
-districtBucket__6th Zone,0.00515627
-city__Cairo,0.005005747
-districtBucket__6th District,0.004667897
-city__Alexandria,0.0045519667
-districtBucket__Northern Expansions,0.0045051496
-amenityCount,0.004504913
-districtBucket__Hadayek October,0.004260073
-districtBucket__6th of October City,0.004247486
-districtFreq,0.004150837
-districtBucket__Hurghada Resorts,0.003947271
-districtBucket__El Shorouk Compounds,0.003755406
-districtBucket__Ain Sokhna,0.0037173785
-districtBucket__El Sheikh Zayed,0.003441593
-districtBucket__Hyde Park,0.0034381351
-city__Ain Sokhna,0.0034134162
-districtBucket__Eastern Expansion,0.0029831515
-city__North Coast,0.0025962652
-districtBucket__October Gardens,0.0024824988
-districtBucket__Maadi,0.0022629793
-districtBucket__Sidi Gaber,0.0016849554
-districtBucket__Sahl Hasheesh,0.0011271375
-districtBucket__6th settlement,0.0011129463
-districtBucket__Ras El Hekma,0.0006407466
+sellerType__Agent/Broker,0.08571617
+districtBucket__Hurghada Resorts,0.075324684
+compoundPpm,0.058474913
+districtPpm,0.04812976
+areaSqm,0.036895573
+sellerType__Developer,0.034456003
+bathrooms,0.032867316
+isVerified,0.028431436
+logArea,0.024568906
+hasDeveloper,0.022671059
+districtBucket__Mostakbal City - Future City,0.021352224
+districtBucket__Almazah,0.020148996
+city__Madinaty,0.01564285
+districtBucket__6 October Compounds,0.015542068
+hasCompound,0.015270207
+districtBucket__Nasr City Compounds,0.014747914
+districtBucket__Smouha,0.014302637
+finishingScore,0.014167368
+districtBucket__New Zayed City,0.013846728
+districtBucket__Sawary,0.013786595
+city__New Cairo,0.013434467
+city__Red Sea,0.013059619
+bedrooms,0.012359605
+city__North Coast,0.011981077
+city__New Capital,0.011906667
+cityFreq,0.01159702
+districtBucket__Al Alamein,0.011387948
+districtFreq,0.0107076205
+districtBucket__Zahraa El Maadi,0.010440896
+city__El Shorouk,0.009746655
+distDowntownKm,0.009201045
+districtBucket__Madinaty,0.009168543
+monthsToDelivery,0.009119221
+districtBucket__Mostakbal City,0.008960774
+districtBucket__Degla,0.008911933
+city__Giza,0.00890849
+daysListed,0.008770617
+areaPerBedroom,0.008546913
+districtBucket__The 5th Settlement,0.008480303
+districtBucket__Sahl Hasheesh,0.00836082
+city__Mostakbal City,0.0076012514
+distNearestAnchorKm,0.007562919
+isFurnished,0.0074326694
+isCoastal,0.0070194667
+districtBucket__Sheikh Zayed Compounds,0.0069821514
+districtBucket__Ard El Golf,0.006852139
+districtBucket__New Capital City,0.006822603
+bathroomsPerBedroom,0.0067753396
+longitude,0.0067020357
+sellerType__Resale (via Nawy),0.0066262023
+isOffPlan,0.0065253484
+districtBucket__6th of October City,0.0063453424
+districtBucket__Maadi,0.006324615
+city__6th of October,0.006223663
+latitude,0.005919577
+districtBucket__6th District,0.005805475
+districtBucket__Alexandria,0.005426909
+city__Sheikh Zayed,0.0054257093
+city__Alexandria,0.0053606043
+districtBucket__El Shorouk Compounds,0.0052863965
+amenityCount,0.004840848
+districtBucket__Hyde Park,0.004743769
+city__Cairo,0.004569143
+districtBucket__Northern Expansions,0.0043617873
+districtBucket__El Gouna,0.0042711836
+districtBucket__6th Zone,0.0039396603
+districtBucket__New Capital Compounds,0.0036857778
+districtBucket__Hadayek October,0.003433508
+districtBucket__New Cairo,0.0033536209
+districtBucket__Other,0.003265732
+districtBucket__El Sheikh Zayed,0.0029111735
+districtBucket__October Gardens,0.0022322766
+districtBucket__The 1st Settlement,0.0022128515
+districtBucket__Sidi Gaber,0.0021036656
+districtBucket__Heliopolis,0.0018432153
+districtBucket__Eastern Expansion,0.0014775274
+districtBucket__6th settlement,0.0014745645
+districtBucket__Ain Sokhna,0.0012968407
+city__Ain Sokhna,0.0012884496
+districtBucket__Northern Expansion,0.0012746057
+districtBucket__Ras El Hekma,0.0010056953

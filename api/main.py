@@ -80,14 +80,45 @@ class Prediction(BaseModel):
     model: str
 
 
+def _typical_compound(sub: pd.DataFrame):
+    """The compound whose price level sits closest to the district median.
+
+    Taking the most common compound name instead would pick whatever mid-market
+    compound dominates the listing count and under-price a district like the
+    5th Settlement, where most listings sit in high-end compounds.
+    """
+    groups = sub.dropna(subset=["compoundName"]).groupby("compoundName")
+    if groups.ngroups == 0:
+        return None
+    stats = groups.agg(ppm=("pricePerSqm", "median"), n=("pricePerSqm", "size"))
+    stats = stats[stats.n >= 3]
+    if stats.empty:
+        return groups.size().idxmax()
+    target = float(sub.pricePerSqm.median())
+    return (stats.ppm - target).abs().idxmin()
+
+
 def _row(req: PredictRequest, df: pd.DataFrame) -> dict:
+    """Build one model row.
+
+    Unset fields are taken from the district's typical listing rather than
+    invented placeholders: the compound, developer, listing age and amenity
+    count of the median listing in that district. Without this the model sees
+    an out-of-distribution row (an unknown compound name falls back to the
+    national price level) and under-predicts by ~30%.
+    """
     sub = df[df.district == req.district] if req.district else df.iloc[0:0]
     if len(sub) < 3:
         sub = df[df.city == req.city]
-    lat = req.latitude if req.latitude is not None else float(sub.latitude.median())
-    lon = req.longitude if req.longitude is not None else float(sub.longitude.median())
-    if np.isnan(lat) or np.isnan(lon):
-        lat, lon = float(df.latitude.median()), float(df.longitude.median())
+    if len(sub) < 3:
+        sub = df
+
+    def mode(series):
+        m = series.dropna()
+        if len(m) == 0:
+            return None
+        return m.mode().iloc[0]
+
     months = 0.0
     if req.completion == "Off-Plan" and req.delivery_year:
         months = max(0.0, (req.delivery_year - 2026) * 12.0)
@@ -97,22 +128,22 @@ def _row(req: PredictRequest, df: pd.DataFrame) -> dict:
         "areaSqm": float(req.area_sqm),
         "bedrooms": float(req.bedrooms),
         "bathrooms": float(req.bathrooms),
-        "finishingStatus": None if req.finishing == "Not specified" else req.finishing,
-        "furnished": req.furnished,
-        "completionStatus": None if req.completion == "Not specified" else req.completion,
+        "finishingStatus": (mode(sub.finishingStatus) if req.finishing == "Not specified" else req.finishing),
+        "furnished": bool(req.furnished) if req.furnished else sub.furnished.dropna().mode().iloc[0] if sub.furnished.notna().any() else False,
+        "completionStatus": (mode(sub.completionStatus) if req.completion == "Not specified" else req.completion),
         "monthsToDelivery": months,
         "paymentMethod": None if req.payment == "Not specified" else req.payment,
         "downPaymentPercent": req.down_payment_pct if req.payment == "Installments" else np.nan,
         "installmentYears": req.installment_years if req.payment == "Installments" else np.nan,
-        "amenityCount": float(req.amenities),
-        "amenities": "|" * int(req.amenities),
-        "sellerType": req.seller_type,
-        "isVerified": req.verified,
-        "daysListed": 30.0,
-        "latitude": lat,
-        "longitude": lon,
-        "compoundName": "compound" if req.in_compound else None,
-        "developerName": "developer" if req.from_developer else None,
+        "amenityCount": float(req.amenities) if req.amenities else float(sub.amenityCount.median()),
+        "amenities": "|" * int(req.amenities or 0),
+        "sellerType": req.seller_type if req.seller_type != "Unknown" else mode(sub.sellerType),
+        "isVerified": bool(req.verified),
+        "daysListed": float(sub.daysListed.median()),
+        "latitude": float(sub.latitude.median()),
+        "longitude": float(sub.longitude.median()),
+        "compoundName": (_typical_compound(sub) if req.in_compound else None),
+        "developerName": (mode(sub.developerName) if req.from_developer else None),
     }
 
 

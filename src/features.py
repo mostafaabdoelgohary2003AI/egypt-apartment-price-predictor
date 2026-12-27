@@ -33,14 +33,13 @@ FINISHING_SCORE = {"Core & Shell": 0, "Semi-Finished": 1, "Fully Finished": 2, "
 
 NUMERIC_FEATURES = [
     "areaSqm", "logArea", "bedrooms", "bathrooms", "areaPerBedroom", "bathroomsPerBedroom",
-    "amenityCount", "finishingScore", "monthsToDelivery", "downPaymentPercent",
-    "installmentYears", "daysListed", "latitude", "longitude",
+    "amenityCount", "finishingScore", "monthsToDelivery",
+    "daysListed", "latitude", "longitude",
     "distDowntownKm", "distNearestAnchorKm", "districtFreq", "cityFreq",
     "districtPpm", "compoundPpm",
 ]
 BINARY_FEATURES = [
-    "isOffPlan", "isInstallments", "hasCompound", "hasDeveloper", "isVerified",
-    "isFurnished", "isCoastal",
+    "isOffPlan", "hasCompound", "hasDeveloper", "isVerified", "isFurnished", "isCoastal",
 ]
 CATEGORICAL_FEATURES = ["city", "sellerType", "districtBucket"]
 
@@ -68,8 +67,6 @@ def _base_columns(df: pd.DataFrame) -> pd.DataFrame:
     )
     out["finishingScore"] = df["finishingStatus"].map(FINISHING_SCORE)
     out["monthsToDelivery"] = pd.to_numeric(df.get("monthsToDelivery"), errors="coerce")
-    out["downPaymentPercent"] = pd.to_numeric(df.get("downPaymentPercent"), errors="coerce")
-    out["installmentYears"] = pd.to_numeric(df.get("installmentYears"), errors="coerce")
     out["daysListed"] = pd.to_numeric(df.get("daysListed"), errors="coerce")
     out["latitude"] = pd.to_numeric(df.get("latitude"), errors="coerce")
     out["longitude"] = pd.to_numeric(df.get("longitude"), errors="coerce")
@@ -84,7 +81,6 @@ def _base_columns(df: pd.DataFrame) -> pd.DataFrame:
     out["distNearestAnchorKm"] = np.where(np.isinf(nearest), np.nan, nearest)
 
     out["isOffPlan"] = (df["completionStatus"].eq("Off-Plan")).astype(float)
-    out["isInstallments"] = (df["paymentMethod"].eq("Installments")).astype(float)
     out["hasCompound"] = df["compoundName"].notna().astype(float)
     out["hasDeveloper"] = df["developerName"].notna().astype(float)
     out["isVerified"] = df["isVerified"].map({True: 1.0, False: 0.0})
