@@ -217,23 +217,39 @@ async function explain(input, baseLog) {
 }
 
 async function boot() {
+  window.__state = {metaReady: false, sessionReady: false};
+  const btn = $("go");
+  btn.disabled = true;
+  btn.textContent = "Loading model\u2026";
   try {
+    // 1) data + dropdowns first, so the page is usable while the model downloads
     META = await (await fetch("./features.json")).json();
     $("s-listings").textContent = META.metrics.rows.toLocaleString("en-US");
     $("s-mae").textContent = (META.metrics.mae / 1e6).toFixed(2) + "M";
     $("s-medape").textContent = META.metrics.medape.toFixed(1) + "%";
     $("f-features").textContent = META.metrics.features;
     $("f-coverage").textContent = (META.metrics.coverage * 100).toFixed(1) + "%";
-    ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
-    SESS = await ort.InferenceSession.create("./model.onnx", {executionProviders: ["wasm"]});
     const sel = $("city");
     META.cities.forEach(c => { const o = document.createElement("option"); o.value = o.textContent = c; sel.appendChild(o); });
     sel.value = META.cities.includes("New Cairo") ? "New Cairo" : META.cities[0];
     sel.onchange = loadDistricts;
     loadDistricts();
-    if (new URLSearchParams(location.search).has("demo")) setTimeout(() => $("go").click(), 400);
+    window.__state.metaReady = true;
+  } catch (e) {
+    $("err").textContent = "Could not load the model data: " + e.message;
+    return;
+  }
+  try {
+    // 2) then the runtime + weights
+    ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+    SESS = await ort.InferenceSession.create("./model.onnx", {executionProviders: ["wasm"]});
+    window.__state.sessionReady = true;
+    btn.disabled = false;
+    btn.textContent = "Estimate price";
+    if (new URLSearchParams(location.search).has("demo")) $("go").click();
   } catch (e) {
     $("err").textContent = "Could not load the model: " + e.message;
+    btn.textContent = "Model unavailable";
   }
 }
 
@@ -251,6 +267,7 @@ function loadDistricts() {
 }
 
 $("go").onclick = async () => {
+  if (!SESS) { $("err").textContent = "The model is still loading, one moment."; return; }
   $("err").textContent = "";
   const btn = $("go"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Estimating';
   const input = {
