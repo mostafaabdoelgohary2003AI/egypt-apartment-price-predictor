@@ -41,7 +41,7 @@ NUMERIC_FEATURES = [
 BINARY_FEATURES = [
     "isOffPlan", "hasCompound", "hasDeveloper", "isVerified", "isFurnished", "isCoastal",
 ]
-CATEGORICAL_FEATURES = ["city", "sellerType", "districtBucket"]
+CATEGORICAL_FEATURES = ["city", "districtBucket"]
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
@@ -102,7 +102,6 @@ class FeatureBuilder:
     def fit(self, df: pd.DataFrame, y: pd.Series | None = None) -> "FeatureBuilder":
         self.global_ppm_ = float((df["priceEgp"] / df["areaSqm"]).median())
         self.city_levels_ = sorted(df["city"].fillna("Unknown").unique().tolist())
-        self.seller_levels_ = sorted(df["sellerType"].fillna("Unknown").unique().tolist())
         counts = df["district"].fillna("Unknown").value_counts()
         self.top_district_levels_ = sorted(counts.head(self.top_districts).index.tolist())
         self.district_freq_ = counts.to_dict()
@@ -147,9 +146,6 @@ class FeatureBuilder:
             if col == "city":
                 vals = df["city"].fillna("Unknown")
                 levels = self.city_levels_
-            elif col == "sellerType":
-                vals = df["sellerType"].fillna("Unknown")
-                levels = self.seller_levels_
             else:
                 vals = df["district"].fillna("Unknown").where(
                     df["district"].fillna("Unknown").isin(self.top_district_levels_), "Other"
@@ -163,6 +159,5 @@ class FeatureBuilder:
     def feature_names(self) -> list[str]:
         names = NUMERIC_FEATURES + BINARY_FEATURES
         names += [f"city__{c}" for c in self.city_levels_]
-        names += [f"sellerType__{s}" for s in self.seller_levels_]
         names += [f"districtBucket__{d}" for d in self.top_district_levels_ + ["Other"]]
         return names

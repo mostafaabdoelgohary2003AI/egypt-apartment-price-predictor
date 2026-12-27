@@ -5,13 +5,17 @@ cleaning, feature engineering, model selection, SHAP explanations, a FastAPI ser
 hand-written front end.
 
 **Headline result:** XGBoost predicts the asking price of an apartment in Egypt with a **median
-error of 15.4%** and **MAE of 2.05M EGP** on a held-out test set of
+error of 15.9%** and **MAE of 2.18M EGP** on a held-out test set of
 1,103 listings, against 37.6% median error for a "guess the
 median price" baseline.
 
 ![Predicted vs actual](reports/figures/fig4_predicted_vs_actual.png)
 
 ---
+
+**Live demo (runs in the browser, no server):** <https://mostafaabdo2003ai-egypt-apartment-price.static.hf.space/>
+— a static Hugging Face Space where the same model is served as ONNX and executed with onnxruntime-web.
+The FastAPI service in `api/` is the server-side deployment of the same model.
 
 ## 1. Data
 
@@ -40,7 +44,7 @@ Alexandria with a 707,000 EGP down payment). Details in `reports/spotcheck.md`.
 
 ## 2. Feature engineering (`src/features.py`)
 
-81 features, built by one class that both training and the API use:
+78 features, built by one class that both training and the API use:
 
 - **Size and layout:** area, log area, bedrooms, bathrooms, area per bedroom, bathrooms per bedroom.
 - **Quality:** finishing level (ordinal), furnished, amenities count.
@@ -59,20 +63,20 @@ so strongly that switching it moved a single estimate by 45%.
 - Target `log1p(price)`; every metric converted back to EGP.
 - Split: 80/20 stratified by city, seed 42; the test set stayed untouched until final scoring.
 - Model choice on the **training split only** with 5-fold CV, rebuilding the encoder inside every fold:
-  XGBoost 2.18M vs tuned XGBoost 2.23M CV MAE (24-candidate randomized
+  XGBoost 2.27M vs tuned XGBoost 2.29M CV MAE (24-candidate randomized
   search). The simpler model won.
 - Prediction interval: 80% band from the q10/q90 of out-of-fold residuals; on the test set it covers
-  **81.0%** of listings (median width 5.10M EGP).
+  **81.2%** of listings (median width 5.25M EGP).
 
 ### Hold-out test results (n = 1,103)
 
 | model | MAE (EGP) | RMSE (EGP) | R2 | MAPE | median APE |
 |---|---|---|---|---|---|
 | Median baseline | 4,399,228 | 8,616,182 | -0.056 | 47.9% | 37.6% |
-| Ridge regression | 2,818,369 | 5,830,776 | 0.516 | 29.6% | 21.1% |
-| Random forest | 2,251,426 | 5,296,785 | 0.601 | 23.0% | 15.8% |
-| XGBoost | 2,048,931 | 4,141,432 | 0.756 | 21.4% | 15.4% |
-| XGBoost (tuned) | 2,081,851 | 4,769,886 | 0.676 | 21.4% | 15.1% |
+| Ridge regression | 2,868,099 | 6,121,556 | 0.467 | 29.8% | 21.3% |
+| Random forest | 2,301,273 | 5,455,223 | 0.577 | 23.3% | 15.9% |
+| XGBoost | 2,175,737 | 4,861,262 | 0.664 | 21.9% | 15.9% |
+| XGBoost (tuned) | 2,186,958 | 5,052,840 | 0.637 | 22.0% | 15.8% |
 
 ![Model comparison](reports/figures/fig3_model_comparison.png)
 
